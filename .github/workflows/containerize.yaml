@@ -25,3 +25,10 @@ jobs:
           context: .
           push: true
           tags: ghcr.io/${{ github.repository }}:latest
+  deploy:
+    needs: build-push
+    if: github.ref == 'refs/heads/main'
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker compose up -d --pull always
